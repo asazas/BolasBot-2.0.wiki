@@ -6,5 +6,5 @@ Algunos comandos son *exclusivos para moderadores*. BolasBot considera como mode
 
 Utilidades para la generación de seeds de randomizers soportados por BolasBot: [ALTTPR](https://alttpr.com/en), [SM](https://sm.samus.link/), [SMZ3](https://samus.link/) y [VARIA](http://varia.run/).
 
-## `/seed crear`
+### `/seed crear`
 
