@@ -353,3 +353,48 @@ Genera una seed de SM VARIA randomizer a partir de los presets de ajustes y habi
 - `settings`: Preset de ajustes. Se pueden consultar los presets disponibles [aquí](http://randommetroidsolver.pythonanywhere.com/randomizer).
 - `skills`: Preset de habilidades. Se pueden consultar los presets disponibles [aquí](http://randommetroidsolver.pythonanywhere.com/presets).
 - `extra`: Opciones extra especificadas como modificadores del preset, separadas por espacios. Ver `/seed crear` para más detalles.
+
+# `/streams`
+
+Gestión de la funcionalidad de alertas de stream. Requiere establecer el ID de cliente y el secreto de cliente de Twitch en `config.json` para funcionar. Cada 12 minutos, BolasBot comprobará si alguno de los streams de Twitch monitorizados ha empezado a emitir recientemente. De ser el caso, se enviará un mensaje al canal `streams-comunidad` informando del inicio de emisión de estos streams.
+
+## `/streams alta`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Registrar un canal de Twitch para alertas en el servidor de Discord una vez esté en vivo.
+
+**Parámetros:**
+
+- `stream`: Nombre de usuario en Twitch correspondiente al canal que se quiere registrar.
+- `usuario`: Usuario de Discord correspondiente al propietario del canal de Twitch. Opcional, pero se recomienda especificarlo para un mejor formato en la alerta.
+
+## `/streams baja`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Dar de baja un canal de Twitch de la lista de canales para alertas en el servidor de Discord.
+
+**Parámetros:**
+
+- `stream`: Nombre de usuario en Twitch correspondiente al canal que se quiere dar de baja.
+
+## `/streams rol`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Establecer un rol en Discord al que notificar cada vez que un canal monitorizado comience a emitir.
+
+**Parámetros:**
+
+- `rol`: Rol al que notificar cuando se generen alertas de stream. Si no se proporciona, no se notificará a ningún rol.
+
+# `/undone`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Deshace los efectos de un comando `/done` o `/forfeit` previamente utilizado. Solo funciona en hilos de carreras síncronas.
