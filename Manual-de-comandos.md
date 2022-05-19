@@ -2,6 +2,284 @@ Las siguientes secciones explican la funcionalidad de los distintos comandos dis
 
 Algunos comandos son *exclusivos para moderadores*. BolasBot considera como moderador a cualquier usuario que posea el permiso "Gestionar canales" en el servidor donde se ejecuta el comando.
 
+# `/async`
+
+Gestión de carreras asíncronas. Una carrera asíncrona de BolasBot posee los siguientes elementos asociados en Discord:
+
+- Canal `submit`. Visible para todos los miembros del servidor, se trata del canal destinado al envío de resultados de la carrera mediante el uso de los comandos `/done` y `/forfeit`. Todos los canales `submit` de carreras asíncronas activas se agrupan dentro de la categoría `async-submit`.
+- Categoría de la carrera asíncrona. Visible solamente para miembros que hayan enviado un resultado, incluye dos canales: `results`, en el que se muestra la tabla de resultados de la carrera; y `spoilers`, que permite a participantes comentar detalles de la partida.
+
+Los resultados de carreras asíncronas terminadas se archivan en un canal `async-historico`. Además, se pueden crear carreras asíncronas puntuables, que afectan a la puntuación Elo de los jugadores, tal y como se muestra en el canal `ranking-jugadores`.
+
+## `/async cerrar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Cierra una carrera asíncrona. Una carrera asíncrona cerrada rechaza el envío de resultados. Solo funciona en el canal `submit` de una carrera asíncrona, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
+## `/async crear`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Crea una nueva carrera asíncrona en el servidor, creando también una seed de randomizer si se especifican un preset o URL compatible.
+
+**Parámetros:**
+
+- `nombre`: Nombre dado a la carrera asíncrona. Si no se especifica, BolasBot generará un nombre de forma aleatoria.
+- `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, los detalles de la seed (si la carrera tiene una asociada) no son visibles hasta que el jugador ejecute el comando `/jugar` en el canal `/submit`. Una vez hecho esto, si el jugador no registra un resultado en la carrera, se le asignará un *forfeit*. Además, la puntuación Elo de los jugadores se actualiza como resultado de sus posiciones obtenidas en una carrera puntuable.
+- `archivo`: Archivo de preset proporcionado como archivo adjunto. Ver `/seed crear` para más detalles.
+- `url`: URL de una seed existente. Ver `/seed crear` para más detalles.
+- `preset`: Preset de BolasBot para generar una seed. Ver `/seed crear` para más detalles.
+- `extra`: Opciones extra especificadas como modificadores del preset, separadas por espacios. Ver `/seed crear` para más detalles.
+
+## `/async purgar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Purga una carrera asíncrona, eliminando todos sus canales asociados y archivando sus resultados. Requiere que la carrera haya sido cerrada previamente mediante el comando `/async cerrar`. Solo funciona en el canal `submit` de una carrera asíncrona, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
+## `/async reabrir`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Abre una carrera asíncrona previamente cerrada, permitiendo de nuevo el envío de resultados. Solo funciona en el canal `submit` de una carrera asíncrona, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
+# `/carrera`
+
+Gestión de carreras en el servidor de Discord. Llamadas *carreras síncronas* en contraste con las carreras asíncronas. Una carrera síncrona de BolasBot genera un nuevo hilo en Discord, mediante el que se gestiona toda interacción con la carrera. La cuenta atrás para el inicio de la carrera comienza una vez haya al menos 2 jugadores apuntados y todos ellos se hayan declarado como listos. Durante la carrera, los jugadores pueden usar los comandos `/done`, `/forfeit` y `/undone` para registrar los momentos en los que terminan la carrera, o deshacer este registro.
+
+## `/carrera crear`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Crea una nueva carrera síncrona en el servidor, creando también una seed de randomizer si se especifican un preset o URL compatible.
+
+**Parámetros:**
+
+- `nombre`: Nombre dado a la carrera. Si no se especifica, BolasBot generará un nombre de forma aleatoria.
+- `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, la puntuación Elo de los jugadores se actualiza como resultado de las posiciones obtenidas.
+- `archivo`: Archivo de preset proporcionado como archivo adjunto. Ver `/seed crear` para más detalles.
+- `url`: URL de una seed existente. Ver `/seed crear` para más detalles.
+- `preset`: Preset de BolasBot para generar una seed. Ver `/seed crear` para más detalles.
+- `extra`: Opciones extra especificadas como modificadores del preset, separadas por espacios. Ver `/seed crear` para más detalles.
+
+## `/carrera entrar`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Registra a un jugador como participante en una carrera no comenzada. Solo se puede utilizar en el hilo asociado a una carrera síncrona.
+
+## `/carrera forzar cancelar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Cancela una carrera no comenzada, archivando el hilo asociado. Solo se puede utilizar en el hilo asociado a una carrera síncrona, y solamente por el creador de la carrera o por un moderador.
+
+## `/carrera forzar final`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Fuerza el final de una carrera en curso, estableciendo *forfeit* como resultado de cualquier jugador que no haya terminado. Solo se puede utilizar en el hilo asociado a una carrera síncrona, y solamente por el creador de la carrera o por un moderador.
+
+## `/carrera forzar inicio`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Establece como listos a todos los integrantes de la carrera que no lo estén, forzando su inicio. Solo se puede utilizar en el hilo asociado a una carrera síncrona, y solamente por el creador de la carrera o por un moderador.
+
+## `/carrera listo`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Declara a un jugador registrado como listo para comenzar la carrera. Solo se puede utilizar en el hilo asociado a una carrera síncrona.
+
+## `/carrera salir`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Elimina a un jugador de una carrera no comenzada. Solo se puede utilizar en el hilo asociado a una carrera síncrona.
+
+# `/comandos`
+
+Gestión de comandos de texto específicos de servidor. Esta utilidad permite definir nuevos comandos cuya respuesta sea un texto predefinido. Los comandos creados de esta manera solo funcionan en el servidor en el que se hayan definido. Los nombres de comandos creados mediante esta utilidad no pueden coincidir con comandos globales de BolasBot.
+
+## `/comandos crear`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Crea un nuevo comando de texto específico de servidor.
+
+**Parámetros:**
+
+- `nombre`: Nombre del nuevo comando. Si coincide con el nombre de un comando ya definido, actualiza su respuesta.
+- `texto`: Texto a registrar como respuesta al comando.
+
+## `/comandos eliminar`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Elimina un comando de texto específico de servidor.
+
+**Parámetros:**
+
+- `nombre`: Nombre del comando a eliminar.
+
+# `/countdown`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: SÍ*
+
+Anuncia una cuenta atrás como respuesta a este comando.
+
+**Parámetros:**
+
+- `tiempo`: Tiempo desde el que iniciar la cuenta atrás, en segundos (máximo 10.) Si no se especifica, se iniciará desde 10 segundos.
+
+# `/done`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Registra un resultado para una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas o en hilos de carreras síncronas.
+
+**Parámetros:**
+
+- `tiempo`: Tiempo obtenido por el jugador, en formato `hh:mm:ss`. Es requerido para carreras asíncronas, y se ignora en carreras síncronas.
+- `collection`: Número que representa la colección de ítems, orientado a ciertos randomizers. Opcional para carreras asíncronas e ignorado en carreras síncronas.
+
+# `/fecha`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: SÍ*
+
+Convierte una fecha a formato de timestamp de Discord, permitiendo a cada usuario verla convertida a su zona horaria correspondiente.
+
+**Parámetros:**
+
+- `fecha`: Fecha en formato `dd/mm/aaaa`. También se pueden dar las palabras clave `hoy`, `mañana` o un día de la semana (que representa el próximo día que coincida con ese día de la semana.) Si no se especifica, se interpreta como `hoy`.
+- `hora`: Hora en formato 24 horas (`hh:mm`) o 12 horas (`hh[:mm] AM/PM`.) También se puede dar la palabra clave `ahora`. Si no se especifica, se interpreta como `ahora`.
+- `zona_horaria`: Zona horaria a la que corresponde la fecha dada. Si no se especifica, se interpreta como EST/EDT.
+
+# `/fernando`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: SÍ*
+
+Responde con una imagen aleatoria de Fernando Almeida. Si `fortunes-es` está instalado y disponible, se acompaña además con una frase aleatoria.
+
+# `/forfeit`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Registra un abandono en una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas o en hilos de carreras síncronas.
+
+# `/jugar`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Registra a un jugador como participante en una carrera asíncrona puntuable. Como respuesta, el bot proporciona detalles de la seed de la carrera (si existe.) Si el jugador no registra un resultado en la carrera tras usar el comando `/jugar`, se le asignará un abandono. Solo funciona en canales `submit` de carreras asíncronas puntuables.
+
+# `/multiworld`
+
+Creación de partidas de [Archipelago Multiworld](https://archipelago.gg/).
+
+## `/multiworld crear`
+
+- *Exlusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Crea una nueva partida de Archipelago Multiworld, así como un hilo en Discord para discusión relativa a dicha partida.
+
+**Parámetros:**
+
+- `ajustes`: Archivo comprimido `.zip` que incluye los ajustes `.yaml` de Archipelago Multiworld correspondientes a cada jugador.
+- `nombre`: Nombre de la partida. Si no se especifica, BolasBot genera un nombre aleatorio.
+- `spoiler`: Parámetro que indica si los spoilers de las seeds deben estar disponibles. Si no se especifica, los spoilers no estarán disponibles.
+
+## `/multiworld plantilla`
+
+- *Exlusivo para moderadores: NO*
+- *Funciona en DMs: SÍ*
+
+Obtiene una plantilla `.yaml` de ejemplo para un juego disponible en Archipelago Multiworld.
+
+**Parámetros:**
+
+- `juego`: Juego del que obtener la plantilla `.yaml`.
+
+# `/resetear_puntos`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Restablece el ranking de jugadores de un servidor. Esto implica que el número de carreras disputadas por cada jugador se establece a 0 y la puntuación Elo a su valor por defecto de 1500.
+
+# `/roles`
+
+Manejo de roles reaccionables en un servidor. El uso de esta funcionalidad implica la creación de un canal `roles` en el servidor, al que el bot enviará las descripciones de los roles disponibles. Un usuario puede optar a los roles utilizando la reacción correspondiente. Los roles se organizan en categorías, y cada categoría tiene asignado su propio mensaje en el canal `roles`.
+
+## `/roles crear categoria`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Crea una nueva categoría para roles reaccionables.
+
+**Parámetros:**
+
+- `nombre`: Nombre de la nueva categoría.
+
+## `/roles crear rol`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Crea un nuevo rol reaccionable.
+
+**Parámetros:**
+
+- `nombre`: Nombre del nuevo rol.
+- `emoji`: Emoji unicode o de servidor asociado al rol, y que se usará para su reacción asociada.
+- `descripcion`: Descripción del rol, mostrada en el canal `roles`.
+- `categoria`: Categoría a la que estará asociado el rol.
+
+## `/roles eliminar categoria`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Elimina una categoría para roles reaccionables, junto con todos los roles asociados a dicha categoría.
+
+**Parámetros:**
+
+- `nombre`: Nombre de la categoría a eliminar.
+
+## `/roles eliminar rol`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Elimina un rol reaccionable.
+
+**Parámetros:**
+
+- `nombre`: Nombre del rol a eliminar.
+
 # `/seed`
 
 Utilidades para la generación de seeds de randomizers soportados por BolasBot: [ALTTPR](https://alttpr.com/en), [SM](https://sm.samus.link/), [SMZ3](https://samus.link/) y [VARIA](http://varia.run/).
