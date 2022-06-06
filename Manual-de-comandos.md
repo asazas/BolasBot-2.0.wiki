@@ -201,14 +201,14 @@ Creación de partidas de [Archipelago Multiworld](https://archipelago.gg/).
 ## `/multiworld crear`
 
 - *Exlusivo para moderadores: NO*
-- *Funciona en DMs: NO*
+- *Funciona en DMs: SÍ*
 
-Crea una nueva partida de Archipelago Multiworld, así como un hilo en Discord para discusión relativa a dicha partida.
+Crea una nueva partida de Archipelago Multiworld. Además, si el comando no se está ejecutando a través de DMs, crea un hilo en el servidor de Discord para discusión relativa a dicha partida.
 
 **Parámetros:**
 
 - `ajustes`: Archivo comprimido `.zip` que incluye los ajustes `.yaml` de Archipelago Multiworld correspondientes a cada jugador.
-- `nombre`: Nombre de la partida. Si no se especifica, BolasBot genera un nombre aleatorio.
+- `nombre`: Nombre de la partida. Si no se especifica, BolasBot genera un nombre aleatorio. Este parámetro se ignora si el comando se utiliza en DMs.
 - `spoiler`: Parámetro que indica si los spoilers de las seeds deben estar disponibles. Si no se especifica, los spoilers no estarán disponibles.
 
 ## `/multiworld plantilla`
