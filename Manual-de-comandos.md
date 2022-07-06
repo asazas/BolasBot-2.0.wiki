@@ -398,3 +398,29 @@ Establecer un rol en Discord al que notificar cada vez que un canal monitorizado
 - *Funciona en DMs: NO*
 
 Deshace los efectos de un comando `/done` o `/forfeit` previamente utilizado. Solo funciona en hilos de carreras síncronas.
+
+# `/vetos`
+
+Gestión de vetos sobre usuarios concretos para crear o participar en carreras de BolasBot. Un usuario vetado no podrá utilizar los comandos `/async crear`, `/carrera crear`, `/carrera entrar`, `/done` y `/jugar` en el servidor donde se aplique el veto. Los bots y moderadores no pueden ser vetados.
+
+## `/vetos banear`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Impone un veto de BolasBot sobre un miembro del servidor.
+
+**Parámetros:**
+
+- `usuario`: Usuario de Discord a vetar.
+
+## `/vetos levantar`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Retira el veto impuesto sobre un miembro del servidor.
+
+**Parámetros:**
+
+- `usuario`: Usuario de Discord al que levantar el veto.
