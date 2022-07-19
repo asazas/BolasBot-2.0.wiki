@@ -1,6 +1,6 @@
 # Requisitos
 
-Es necesario [Node.js 16.6.0 o superior](https://nodejs.org/es/) para poder ejecutar BolasBot.
+Es necesario [Node.js 16.9.0 o superior](https://nodejs.org/es/) para poder ejecutar BolasBot.
 
 Opcionalmente, la generación de frases aleatorias del comando `/fernando` requiere que `fortunes-es` esté instalado en el entorno de ejecución del bot.
 
