@@ -169,7 +169,7 @@ Convierte una fecha a formato de timestamp de Discord, permitiendo a cada usuari
 
 **Parámetros:**
 
-- `fecha`: Fecha en formato `dd/mm/aaaa`. También se pueden dar las palabras clave `hoy`, `mañana` o un día de la semana (que representa el próximo día que coincida con ese día de la semana.) Si no se especifica, se interpreta como `hoy`.
+- `fecha`: Fecha en formato `dd/mm/aaaa`. También se pueden dar las palabras clave `hoy`, `mañana`, `ayer` o un día de la semana (que representa el próximo día que coincida con ese día de la semana.) Si no se especifica, se interpreta como `hoy`.
 - `hora`: Hora en formato 24 horas (`hh:mm`) o 12 horas (`hh[:mm] AM/PM`.) También se puede dar la palabra clave `ahora`. Si no se especifica, se interpreta como `ahora`.
 - `zona_horaria`: Zona horaria a la que corresponde la fecha dada. Si no se especifica, se interpreta como EST/EDT.
 
