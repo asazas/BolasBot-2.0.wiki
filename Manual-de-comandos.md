@@ -160,6 +160,20 @@ Registra un resultado para una carrera síncrona o asíncrona. Solo funciona en 
 - `tiempo`: Tiempo obtenido por el jugador, en formato `hh:mm:ss`. Es requerido para carreras asíncronas, y se ignora en carreras síncronas.
 - `collection`: Número que representa la colección de ítems, orientado a ciertos randomizers. Opcional para carreras asíncronas e ignorado en carreras síncronas.
 
+# `/exportar`
+
+- *Exclusivo para moderadores: SÍ*
+- *Funciona en DMs: NO*
+
+Genera una hoja de cálculo .xlsx con los resultados de las carreras de BolasBot disputadas en el servidor en un cierto período de tiempo. Solo se exportarán los resultados de carreras puntuables (*ranked*.) El comando fallará si no hay carreras disputadas en el periodo de tiempo indicado, o si hay demasiadas carreras (más de 50.)
+
+**Parámetros:**
+
+- `inicio`: Día de inicio (formato dd/mm/aaaa) de la ventana de tiempo en la que buscar carreras. Solamente se exportarán carreras cuya fecha de finalización sea igual o posterior a la indicada en este parámetro. Por defecto, no hay un día de inicio definido: en este caso, se empieza a buscar desde las primeras carreras de BolasBot disputadas en el servidor.
+- `final`: Día final (formato dd/mm/aaaa) de la ventana de tiempo en la que buscar carreras. Solamente se exportarán carreras cuya fecha de finalización sea igual o anterior a la indicada en este parámetro. Por defecto, se buscan todas las carreras hasta el propio momento en el que se ejecuta el comando.
+- `zona_horaria`: Zona horaria en la que interpretar y presentar las fechas. Por defecto, es EST/EDT.
+- `tipo`: Elegir si exportar resultados de carreras síncronas o asíncronas. Por defecto, se exportan ambos tipos de carreras.
+
 # `/fecha`
 
 - *Exclusivo para moderadores: NO*
