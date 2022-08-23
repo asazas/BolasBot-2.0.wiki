@@ -167,7 +167,7 @@ Registra un resultado para una carrera síncrona o asíncrona. Solo funciona en 
 - *Exclusivo para moderadores: SÍ*
 - *Funciona en DMs: NO*
 
-Genera una hoja de cálculo .xlsx con los resultados de las carreras de BolasBot disputadas en el servidor en un cierto período de tiempo. Solo se exportarán los resultados de carreras puntuables (*ranked*.) El comando fallará si no hay carreras disputadas en el periodo de tiempo indicado, o si hay demasiadas carreras (más de 50.)
+Genera una hoja de cálculo .xlsx con los resultados de las carreras de BolasBot disputadas en el servidor en un cierto período de tiempo. El comando fallará si no hay carreras disputadas en el periodo de tiempo indicado, o si hay demasiadas carreras (más de 50.)
 
 **Parámetros:**
 
