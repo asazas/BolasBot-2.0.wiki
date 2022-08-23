@@ -28,7 +28,8 @@ Crea una nueva carrera asíncrona en el servidor, creando también una seed de r
 **Parámetros:**
 
 - `nombre`: Nombre dado a la carrera asíncrona. Si no se especifica, BolasBot generará un nombre de forma aleatoria.
-- `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, los detalles de la seed (si la carrera tiene una asociada) no son visibles hasta que el jugador ejecute el comando `/jugar` en el canal `/submit`. Una vez hecho esto, si el jugador no registra un resultado en la carrera, se le asignará un *forfeit*. Además, la puntuación Elo de los jugadores se actualiza como resultado de sus posiciones obtenidas en una carrera puntuable.
+- `etiqueta`: Descripción breve o categoría de la carrera asíncrona, que se puede proporcionar de forma opcional para agrupar carreras con un propósito similar. Posteriormente, sirve como parámetro de filtrado para buscar resultados de carreras mediante el comando `/exportar`.
+- `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, los detalles de la seed (si la carrera tiene una asociada) no son visibles hasta que el jugador ejecute el comando `/jugar` en el canal `submit`. Una vez hecho esto, si el jugador no registra un resultado en la carrera, se le asignará un *forfeit*. Además, la puntuación Elo de los jugadores se actualiza como resultado de sus posiciones obtenidas en una carrera puntuable.
 - `archivo`: Archivo de preset proporcionado como archivo adjunto. Ver `/seed crear` para más detalles.
 - `url`: URL de una seed existente. Ver `/seed crear` para más detalles.
 - `preset`: Preset de BolasBot para generar una seed. Ver `/seed crear` para más detalles.
@@ -62,6 +63,7 @@ Crea una nueva carrera síncrona en el servidor, creando también una seed de ra
 **Parámetros:**
 
 - `nombre`: Nombre dado a la carrera. Si no se especifica, BolasBot generará un nombre de forma aleatoria.
+- `etiqueta`: Descripción breve o categoría de la carrera, que se puede proporcionar de forma opcional para agrupar carreras con un propósito similar. Posteriormente, sirve como parámetro de filtrado para buscar resultados de carreras mediante el comando `/exportar`.
 - `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, la puntuación Elo de los jugadores se actualiza como resultado de las posiciones obtenidas.
 - `archivo`: Archivo de preset proporcionado como archivo adjunto. Ver `/seed crear` para más detalles.
 - `url`: URL de una seed existente. Ver `/seed crear` para más detalles.
@@ -169,6 +171,7 @@ Genera una hoja de cálculo .xlsx con los resultados de las carreras de BolasBot
 
 **Parámetros:**
 
+- `etiqueta`: Buscar únicamente resultados de carreras a las que se haya proporcionado esta etiqueta cuando se crearon. Si no se especifica, se buscan carreras con cualquier etiqueta, incluyendo aquellas que no tengan una.
 - `inicio`: Día de inicio (formato dd/mm/aaaa) de la ventana de tiempo en la que buscar carreras. Solamente se exportarán carreras cuya fecha de finalización sea igual o posterior a la indicada en este parámetro. Por defecto, no hay un día de inicio definido: en este caso, se empieza a buscar desde las primeras carreras de BolasBot disputadas en el servidor.
 - `final`: Día final (formato dd/mm/aaaa) de la ventana de tiempo en la que buscar carreras. Solamente se exportarán carreras cuya fecha de finalización sea igual o anterior a la indicada en este parámetro. Por defecto, se buscan todas las carreras hasta el propio momento en el que se ejecuta el comando.
 - `zona_horaria`: Zona horaria en la que interpretar y presentar las fechas. Por defecto, es EST/EDT.
