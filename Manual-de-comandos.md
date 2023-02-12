@@ -49,6 +49,65 @@ Purga una carrera asíncrona, eliminando todos sus canales asociados y archivand
 
 Abre una carrera asíncrona previamente cerrada, permitiendo de nuevo el envío de resultados. Solo funciona en el canal `submit` de una carrera asíncrona, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
 
+# `/async_privada`
+
+Gestión de carreras asíncronas invitacionales. A diferencia de las carreras asíncronas abiertas, estas se gestionan mediante un único hilo privado de Discord, solamente visible para el creador de la carrera, los jugadores invitados y los usuarios con derecho de administrador.
+
+Los resultados de carreras asíncronas invitacionales terminadas se archivan en un canal `async-historico`. Además, se pueden crear carreras asíncronas puntuables, que afectan a la puntuación Elo de los jugadores, tal y como se muestra en el canal `ranking-jugadores`.
+
+## `/async_privada crear`
+
+- *Exclusivo para moderadores: NO*
+- *Funciona en DMs: NO*
+
+Crea una nueva carrera asíncrona invitacional en el servidor, creando también una seed de randomizer si se especifican un preset o URL compatible.
+
+**Parámetros:**
+
+- `nombre`: Nombre dado a la carrera asíncrona. Si no se especifica, BolasBot generará un nombre de forma aleatoria.
+- `etiqueta`: Descripción breve o categoría de la carrera asíncrona, que se puede proporcionar de forma opcional para agrupar carreras con un propósito similar. Posteriormente, sirve como parámetro de filtrado para buscar resultados de carreras mediante el comando `/exportar`.
+- `ranked`: Parámetro que especifica si la carrera es puntuable o no. En una carrera puntuable, los detalles de la seed (si la carrera tiene una asociada) no son visibles hasta que el jugador ejecute el comando `/jugar` en el hilo de la carrera. Además, la puntuación Elo de los jugadores se actualiza como resultado de sus posiciones obtenidas en una carrera puntuable.
+- `archivo`: Archivo de preset proporcionado como archivo adjunto. Ver `/seed crear` para más detalles.
+- `url`: URL de una seed existente. Ver `/seed crear` para más detalles.
+- `preset`: Preset de BolasBot para generar una seed. Ver `/seed crear` para más detalles.
+- `extra`: Opciones extra especificadas como modificadores del preset, separadas por espacios. Ver `/seed crear` para más detalles.
+
+## `/async_privada desinvitar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Retira la invitación a un jugador a participar en una carrera asíncrona invitacional. El jugador dejará de poder ver el hilo privado de la carrera. Este comando solo funciona en el hilo correspondiente a una carrera asíncrona invitacional, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
+**Parámetros:**
+
+- `jugador`: Usuario de Discord al que retirar la invitación.
+
+## `/async_privada invitar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Invita a un jugador a participar en una carrera asíncrona invitacional. El jugador invitado recibirá el permiso para ver el hilo privado de la carrera, y quedará comprometido a enviar un resultado. Si un jugador invitado no registra un resultado antes de la finalización de la carrera asíncrona, se le asignará un *forfeit*. Este comando solo funciona en el hilo correspondiente a una carrera asíncrona invitacional, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
+**Parámetros:**
+
+- `jugador`: Usuario de Discord a invitar a la carrera.
+
+## `/async_privada resultados`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Muestra los resultados provisionales de la carrera. Solo el usuario que ejecuta el comando puede ver la respuesta. Es necesario que el usuario del comando esté invitado a la carrera y haya enviado un resultado para que pueda ver los resultados provisionales. Los moderadores del servidor y el creador de la carrera están exentos de este requisito.
+
+## `/async_privada terminar`
+
+- *Exclusivo para moderadores: NO\**
+- *Funciona en DMs: NO*
+
+Termina una carrera asíncrona invitacional, archivando sus resultados. Bloquea y archiva el hilo de Discord de la carrera. Solo funciona en el hilo correspondiente a una carrera asíncrona invitacional, y solo puede ser usado por un moderador o por el creador de la carrera asíncrona.
+
 # `/carrera`
 
 Gestión de carreras en el servidor de Discord. Llamadas *carreras síncronas* en contraste con las carreras asíncronas. Una carrera síncrona de BolasBot genera un nuevo hilo en Discord, mediante el que se gestiona toda interacción con la carrera. La cuenta atrás para el inicio de la carrera comienza una vez haya al menos 2 jugadores apuntados y todos ellos se hayan declarado como listos. Durante la carrera, los jugadores pueden usar los comandos `/done`, `/forfeit` y `/undone` para registrar los momentos en los que terminan la carrera, o deshacer este registro.
@@ -155,7 +214,7 @@ Anuncia una cuenta atrás como respuesta a este comando.
 - *Exclusivo para moderadores: NO*
 - *Funciona en DMs: NO*
 
-Registra un resultado para una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas o en hilos de carreras síncronas.
+Registra un resultado para una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas, en hilos de carreras síncronas o en hilos de carreras asíncronas invitacionales.
 
 **Parámetros:**
 
@@ -202,14 +261,18 @@ Responde con una imagen aleatoria de Fernando Almeida. Si `fortunes-es` está in
 - *Exclusivo para moderadores: NO*
 - *Funciona en DMs: NO*
 
-Registra un abandono en una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas o en hilos de carreras síncronas.
+Registra un abandono en una carrera síncrona o asíncrona. Solo funciona en canales `submit` de carreras asíncronas, en hilos de carreras síncronas o en hilos de carreras asíncronas invitacionales.
 
 # `/jugar`
 
 - *Exclusivo para moderadores: NO*
 - *Funciona en DMs: NO*
 
-Registra a un jugador como participante en una carrera asíncrona puntuable. Como respuesta, el bot proporciona detalles de la seed de la carrera (si existe.) Si el jugador no registra un resultado en la carrera tras usar el comando `/jugar`, se le asignará un abandono. Solo funciona en canales `submit` de carreras asíncronas puntuables.
+Este comando solo puede ser usado en canales `submit` de carreras asíncronas puntuables o en hilos de carreras asíncronas invitacionales puntuables. Su comportamiento difiere dependiendo de si la carrera es o no invitacional.
+
+En una carrera asíncrona abierta, registra a un jugador como participante en la misma. El bot proporcionará detalles de la seed de la carrera (si existe.) Si el jugador no registra un resultado en la carrera tras usar el comando `/jugar`, se le asignará un abandono.
+
+En una carrera asíncrona invitacional, simplemente proporciona detalles de la seed de la carrera (si existe.)
 
 # `/multiworld`
 
